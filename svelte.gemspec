@@ -20,6 +20,9 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
   spec.required_ruby_version = '>= 2.6'
 
+  # base64 is no longer a default gem as of Ruby 3.4 and must be declared
+  # explicitly (used by lib/svelte/service.rb for Basic auth credentials)
+  spec.add_dependency 'base64', '~> 0.3'
   spec.add_dependency 'faraday', '~> 1.0'
   spec.add_dependency 'faraday_middleware', '~> 1.0'
   spec.add_dependency 'typhoeus', '~> 1.0'
